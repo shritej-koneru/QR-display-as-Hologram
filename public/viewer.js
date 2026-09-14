@@ -127,7 +127,6 @@ hologramContainer.classList.add("hidden");
 
 start();
 
-
 async function start() {
   const targetFromPath = getTargetFromPath();
   const targetFromQuery = getTargetFromQuery();
@@ -323,10 +322,8 @@ function applyPayloadToViewer(payload) {
   if (groupFallbackGrid) {
     groupFallbackGrid.innerHTML = markup;
     groupFallbackGrid.classList.remove("hidden");
-    if (running) {
-      // Only attach event listeners in camera mode, not in fallback mode
-      attachGroupGiftEventListeners(groupFallbackGrid);
-    }
+    // Always attach event listeners to fallback grid for click-to-enlarge in fallback mode
+    attachGroupGiftEventListeners(groupFallbackGrid);
   }
 }
 
@@ -851,9 +848,9 @@ function normalizeCodeValue(value) {
     const url = new URL(String(value), window.location.origin);
     url.hash = "";
     url.search = "";
-    return url.toString().replace(/\/$/, "");
+    return url.toString().replace(/\/+$/, "");
   } catch (_err) {
-    return String(value).trim().replace(/\/$/, "");
+    return String(value).trim().replace(/\/+$/, "");
   }
 }
 
@@ -968,9 +965,9 @@ function touchDistance(t1, t2) {
 
 function escapeHtml(value) {
   return String(value || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\"/g, "&quot;")
+    .replace(/&/g, "&")
+    .replace(/</g, "<")
+    .replace(/>/g, ">")
+    .replace(/"/g, """)
     .replace(/'/g, "&#039;");
 }
