@@ -140,46 +140,7 @@ Change the password for the authenticated user.
 - `401`: Current password incorrect.
 - `500`: Password update failed.
 
-#### POST /api/auth/reset/request
-Request a password reset token (returns token in response for this prototype).
-
-**Authentication**: None
-
-**Request Body**
-- `username` (string, required): Must be a valid username format.
-
-**Responses**
-- `200`: 
-  ```json
-  {
-    "success": true,
-    "message": "If this account exists, a reset token has been generated.",
-    "resetToken": "string (hex token)"
-  }
-  ```
-- `400`: Invalid username format.
-- `500`: Internal error.
-
-#### POST /api/auth/reset/confirm
-Confirm a password reset with token and new password.
-
-**Authentication**: None
-
-**Request Body**
-- `username` (string, required): Valid username format.
-- `token` (string, required): Reset token.
-- `newPassword` (string, required): At least 8 characters.
-
-**Responses**
-- `200`: 
-  ```json
-  {
-    "success": true,
-    "message": "Password updated successfully."
-  }
-  ```
-- `400`: Invalid username, missing token, token mismatch, token expired, or new password too short.
-- `500`: Password reset failed.
+There is no self-service password reset, because there is no channel to deliver reset tokens. An admin resets user passwords with `PATCH /api/admin/users/:id/password`.
 
 ### Admin Endpoints
 
@@ -550,7 +511,6 @@ All JSON error responses follow this format:
   "error": "string (human-readable error message)"
 }
 ```
-Some endpoints may include additional fields (e.g., `resetToken` in the reset request endpoint).
 
 ## Notes
 

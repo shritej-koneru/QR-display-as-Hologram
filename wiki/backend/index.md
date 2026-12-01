@@ -55,7 +55,7 @@ The `initializePersistenceProvider()` function creates a persistence provider ba
 
 ### Middleware
 
-- `app.set("trust proxy", true)`: Trusts the proxy header for determining the protocol and host (important for deployments behind a reverse proxy like Render).
+- `app.set("trust proxy", hops)`: number of proxies in front of Node: 3 on Render (detected by the `RENDER` variable), 0 for direct or LAN runs. Override with `TRUST_PROXY_HOPS`. Never `true`, which lets callers spoof their IP past the rate limits.
 - `app.use(cors())`: Enables Cross-Origin Resource Sharing.
 - `app.use(express.json())`: Parses JSON request bodies.
 - `app.use(express.static(path.join(__dirname, "public")))`: Serves static files from the `public` directory.
@@ -101,8 +101,6 @@ The `toItemResponse()` function converts an internal upload item to a response o
 - `GET /api/auth/me`: Returns the currently authenticated user's public data.
 - `POST /api/auth/logout`: Logs out (client should remove token).
 - `POST /api/auth/password/change`: Changes the password for the authenticated user.
-- `POST /api/auth/reset/request`: Requests a password reset token (returns it in response for this prototype).
-- `POST /api/auth/reset/confirm`: Confirms a password reset with token and new password.
 
 #### Admin Routes
 - `GET /api/admin/users`: Returns a list of all users with their upload counts (admin only).

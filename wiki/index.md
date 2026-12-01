@@ -30,7 +30,7 @@ The application supports two persistence modes:
 - Customizable QR code colors
 - Marker-based AR viewing using AR.js
 - Automatic fallback to static hologram when camera/marker detection fails
-- User authentication (registration, login, password reset)
+- User authentication (registration, login, password change, admin password reset)
 - Role-based access control (admin/user)
 - Upload expiration (30 days)
 - Grouping of uploads via groupId

@@ -41,6 +41,16 @@ npm run dev
 - Default mode: local JSON + local files.
 - Durable mode: `PERSISTENCE_MODE=supabase` (Supabase Postgres + Storage).
 
+## Admin account and secrets
+There are no built-in default credentials.
+- `ADMIN_PASSWORD` unset: admin login is disabled. On every start the admin password is set to `ADMIN_PASSWORD`, or to a random value that is never shown.
+- `JWT_SECRET` unset: a random secret is used, so logins end when the server restarts.
+- `npm start` does not read `.env`; set the variables in your shell, or run `node --env-file=.env server.js` (Node 20.6+).
+
+There is no self-service password reset. An admin resets user passwords from the admin panel; to recover the admin account, change `ADMIN_PASSWORD` and restart.
+
+Check these protections with `node scripts/check-auth.js` (runs on a temporary copy of the app).
+
 ## Production env validation
 On startup in production (`NODE_ENV=production`), the server fails fast if these are invalid:
 - `PUBLIC_BASE_URL` missing or not `https://...`

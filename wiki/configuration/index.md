@@ -17,11 +17,11 @@ The following variables are used throughout the application. Defaults are shown 
 | `PORT` | The port on which the server listens. | `3000` | Can be any valid port number. |
 | `NODE_ENV` | The environment mode. Set to `production` to enable production validation; any other value (including unset) is treated as development. | `development` | Affects startup validation. |
 | `PERSISTENCE_MODE` | The storage mode to use. Either `local` or `supabase`. | `local` | Determines whether data is stored in JSON/files or Supabase. |
-| `JWT_SECRET` | Secret used to sign and verify JSON Web Tokens for authentication. | `dev-only-secret-change-in-production` | **Must be changed to a strong, secret value in production.** |
+| `JWT_SECRET` | Secret used to sign and verify JSON Web Tokens for authentication. | random per start | If unset, logins end when the server restarts. **A strong, secret value is required in production.** |
 | `JWT_EXPIRES_IN` | Expiration time for JWT tokens. Can be a string understood by `ms` (e.g., `"7d"`, `"12h"`). | `7d` |  |
 | `ADMIN_USERNAME` | Username for the default admin account. | `admin` | **Must be changed to a non-default value in production.** Must be 3-24 characters, lowercase letters, numbers, `.`, `_`, `-`. |
-| `ADMIN_PASSWORD` | Password for the default admin account. | `abc123456789` | **Must be changed to a strong, non-default password of at least 12 characters in production.** |
-| `PUBLIC_BASE_URL` | The base URL of the deployed application (used in QR codes and password reset links). | `` (empty string) | **Required in production mode.** Must start with `https://`. In development, it can be empty, and the server will use the request's origin. |
+| `ADMIN_PASSWORD` | Password for the default admin account. | none | If unset, admin login is disabled. **A strong password of at least 12 characters is required in production.** |
+| `PUBLIC_BASE_URL` | The base URL of the deployed application (used in QR codes). | `` (empty string) | **Required in production mode.** Must start with `https://`. In development, it can be empty, and the server will use the request's origin. |
 | `MAX_FILE_SIZE_BYTES` | Maximum allowed size for uploaded GIF files, in bytes. | `25 * 1024 * 1024` (25 MB) |  |
 | `SUPABASE_URL` | The URL of your Supabase project (e.g., `https://xyzcompany.supabase.co`). | `` (empty) | **Required when `PERSISTENCE_MODE=supabase`.** |
 | `SUPABASE_SERVICE_ROLE_KEY` | The service role key for your Supabase project (provides bypass of RLS). | `` (empty) | **Required when `PERSISTENCE_MODE=supabase`.** |

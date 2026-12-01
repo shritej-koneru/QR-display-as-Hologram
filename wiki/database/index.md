@@ -47,8 +47,8 @@ When `PERSISTENCE_MODE=local`, data is stored as follows:
   "passwordHash": "string (bcrypt hash)",
   "role": "string (either 'user' or 'admin', defaults to 'user')",
   "createdAt": "string (ISO 8601 timestamp)",
-  "resetToken": "string | null (hex token for password reset)",
-  "resetExpiresAt": "string | null (ISO 8601 timestamp)"
+  "resetToken": "string | null (legacy, no longer issued)",
+  "resetExpiresAt": "string | null (legacy, no longer issued)"
 }
 ```
 
@@ -84,8 +84,8 @@ When `PERSISTENCE_MODE=supabase`, data is stored in a Supabase PostgreSQL databa
 | password_hash | text | bcrypt hash |
 | role | text | Default: 'user' |
 | created_at | timestamp with time zone | Default: now() |
-| reset_token | text | Nullable |
-| reset_expires_at | timestamp with time zone | Nullable |
+| reset_token | text | Nullable; legacy, no longer issued |
+| reset_expires_at | timestamp with time zone | Nullable; legacy, no longer issued |
 
 #### `uploads` Table
 | Column | Type | Notes |

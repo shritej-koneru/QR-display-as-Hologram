@@ -9,9 +9,7 @@ const {
   validate,
   registerSchema,
   loginSchema,
-  passwordChangeSchema,
-  resetRequestSchema,
-  resetConfirmSchema
+  passwordChangeSchema
 } = require("../lib/validation");
 
 router.post("/register", authLimiter, validate(registerSchema), asyncHandler(authController.register));
@@ -19,7 +17,5 @@ router.post("/login", authLimiter, validate(loginSchema), asyncHandler(authContr
 router.get("/me", requireAuth, authController.me);
 router.post("/logout", authController.logout);
 router.post("/password/change", requireAuth, validate(passwordChangeSchema), asyncHandler(authController.passwordChange));
-router.post("/reset/request", authLimiter, validate(resetRequestSchema), asyncHandler(authController.resetRequest));
-router.post("/reset/confirm", authLimiter, validate(resetConfirmSchema), asyncHandler(authController.resetConfirm));
 
 module.exports = router;

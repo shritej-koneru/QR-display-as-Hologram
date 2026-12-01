@@ -34,9 +34,9 @@ This guide explains how to deploy the QR Display GIF application in various envi
    Minimum required for local development (using local persistence):
    ```
    PORT=3000
-   JWT_SECRET=your-secret-key-change-in-production
+   JWT_SECRET=<random string>
    ADMIN_USERNAME=admin
-   ADMIN_PASSWORD=abc123456789
+   ADMIN_PASSWORD=<your own password>
    NODE_ENV=development
    PERSISTENCE_MODE=local
    ```
@@ -123,10 +123,10 @@ Here is a complete list of environment variables used by the application:
 | `PORT` | Port for the server to listen on | `3000` | No |
 | `NODE_ENV` | Environment mode (`development` or `production`) | `development` | No (but affects validation) |
 | `PERSISTENCE_MODE` | Storage mode: `local` or `supabase` | `local` | No |
-| `JWT_SECRET` | Secret for signing JWT tokens | `dev-only-secret-change-in-production` | Yes in production |
+| `JWT_SECRET` | Secret for signing JWT tokens | random per start | Yes in production |
 | `JWT_EXPIRES_IN` | Expiration time for JWT tokens | `7d` | No |
 | `ADMIN_USERNAME` | Username for the admin account | `admin` | Yes (must be non-default in production) |
-| `ADMIN_PASSWORD` | Password for the admin account | `abc123456789` | Yes (must be non-default and >=12 chars in production) |
+| `ADMIN_PASSWORD` | Password for the admin account | none (admin login disabled) | Yes (>=12 chars in production) |
 | `PUBLIC_BASE_URL` | Base URL for the application (used in QR codes and emails) | `` (empty) | Yes in production (must start with `https://`) |
 | `MAX_FILE_SIZE_BYTES` | Maximum upload size in bytes | `25 * 1024 * 1024` (25 MB) | No |
 | `SUPABASE_URL` | Supabase project URL | `` (empty) | Yes when `PERSISTENCE_MODE=supabase` |
