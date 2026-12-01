@@ -132,3 +132,7 @@ If a new deploy breaks production:
 ## Free-tier behavior notes
 - Render free web services can sleep when idle; first request after idle may be slow.
 - Treat occasional cold starts as expected behavior on free tier.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Third-party packages keep their own licenses.
